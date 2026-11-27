@@ -5,6 +5,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
 const express = require('express');
 const cors = require('cors');
 const { connectToDatabase, isDatabaseReady, closeDatabase } = require('./config/db');
+require('./models');
 
 const PORT = Number(process.env.PORT) || 3000;
 const MONGODB_URI = process.env.MONGODB_URI;
