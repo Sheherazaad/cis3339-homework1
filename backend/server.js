@@ -6,6 +6,8 @@ const express = require('express');
 const cors = require('cors');
 const { connectToDatabase, isDatabaseReady, closeDatabase } = require('./config/db');
 require('./models');
+const { requireDatabase, apiNotFound, errorHandler } = require('./middleware/errors');
+const studentRoutes = require('./routes/students');
 
 const PORT = Number(process.env.PORT) || 3000;
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -22,6 +24,12 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', database: isDatabaseReady() ? 'connected' : 'disconnected' });
 });
+
+app.use('/api', requireDatabase);
+app.use('/api/students', studentRoutes);
+app.use('/api', apiNotFound);
+
+app.use(errorHandler);
 
 const server = app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
