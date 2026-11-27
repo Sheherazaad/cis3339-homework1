@@ -8,6 +8,8 @@ const { connectToDatabase, isDatabaseReady, closeDatabase } = require('./config/
 require('./models');
 const { requireDatabase, apiNotFound, errorHandler } = require('./middleware/errors');
 const studentRoutes = require('./routes/students');
+const courseRoutes = require('./routes/courses');
+const enrollmentRoutes = require('./routes/enrollments');
 
 const PORT = Number(process.env.PORT) || 3000;
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -27,6 +29,8 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api', requireDatabase);
 app.use('/api/students', studentRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/enrollments', enrollmentRoutes);
 app.use('/api', apiNotFound);
 
 app.use(errorHandler);
