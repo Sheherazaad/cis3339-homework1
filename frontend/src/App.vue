@@ -1,9 +1,11 @@
 <script setup>
-const title = 'Student Management System';
+import AppHeader from '@/components/AppHeader.vue';
 </script>
 
 <template>
-  <main class="container">
-    <h1>{{ title }}</h1>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <AppHeader />
+  <main id="main-content" class="container" tabindex="-1">
+    <RouterView />
   </main>
 </template>
