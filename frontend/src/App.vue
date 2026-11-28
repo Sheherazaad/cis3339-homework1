@@ -1,5 +1,6 @@
 <script setup>
 import AppHeader from '@/components/AppHeader.vue';
+import ToastStack from '@/components/ToastStack.vue';
 </script>
 
 <template>
@@ -8,4 +9,5 @@ import AppHeader from '@/components/AppHeader.vue';
   <main id="main-content" class="container" tabindex="-1">
     <RouterView />
   </main>
+  <ToastStack />
 </template>
