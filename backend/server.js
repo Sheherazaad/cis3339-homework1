@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 
 require('dotenv').config({ path: path.join(__dirname, '.env'), quiet: true });
@@ -32,6 +33,25 @@ app.use('/api/students', studentRoutes);
 app.use('/api/courses', courseRoutes);
 app.use('/api/enrollments', enrollmentRoutes);
 app.use('/api', apiNotFound);
+
+// Serve the production Vue build (created by `npm run build`).
+const DIST_DIR = path.resolve(__dirname, '..', 'frontend', 'dist');
+const INDEX_HTML = path.join(DIST_DIR, 'index.html');
+
+app.use(express.static(DIST_DIR));
+
+// History-mode fallback: any other GET for a page (not a file) returns
+// index.html so Vue Router can handle it and refreshing never 404s.
+app.use((req, res, next) => {
+  if (!['GET', 'HEAD'].includes(req.method) || path.extname(req.path)) return next();
+  if (!fs.existsSync(INDEX_HTML)) {
+    return res
+      .status(503)
+      .type('text/plain')
+      .send('The frontend has not been built yet. Run "npm run build", then restart the server.');
+  }
+  return res.sendFile(INDEX_HTML);
+});
 
 app.use(errorHandler);
 
